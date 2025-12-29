@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Amen - Grade 11 Natural Science Student, Leader, and Technology Enthusiast. Portfolio showcasing academic achievements, leadership roles, and community service.">
+  <title>Amen - Student Portfolio | Natural Science | Leadership | Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-dark: #6d28d9;
+      --primary-light: #a78bfa;
+      --accent: #c084fc;
+      --dark: #1e1b2e;
+      --dark-secondary: #2d2a3e;
+      --light: #faf5ff;
+      --light-secondary: #f3e8ff;
+      --gray: #6b7280;
+      --white: #ffffff;
+      --gradient-1: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #c084fc 100%);
+      --gradient-2: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(to bottom, var(--light) 0%, var(--light-secondary) 100%);
+      color: var(--dark);
+      line-height: 1.7;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: var(--gradient-1);
+      color: white;
+      padding: 5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      opacity: 0.3;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3rem;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero-text p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.95);
+      font-weight: 400;
+      margin-top: 0.5rem;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      animation: fadeInUp 0.8s ease-out 0.6s both;
+    }
+
+    .tag {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .tag:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-2px);
+    }
+
+    .hero-img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+      background-image: url("amen pic.jpg");
+      background-size: cover;
+      background-position: center top;
+      border: 6px solid rgba(255,255,255,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+    }
+
+    .hero-img::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(45deg, rgba(255,255,255,0.5), transparent, rgba(255,255,255,0.5));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      animation: rotate 3s linear infinite;
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 25px 70px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.2);
+    }
+
+    section {
+      margin-top: 4rem;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    section:first-of-type {
+      margin-top: 2rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      color: var(--primary);
+      margin-bottom: 2rem;
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--gradient-2);
+      border-radius: 2px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.1), 0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(124, 58, 237, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-2);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(124, 58, 237, 0.2), 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card p {
+      color: var(--dark-secondary);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin-left: 1.5rem;
+      list-style: none;
+    }
+
+    ul li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--dark-secondary);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    ul li strong {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-top: 5rem;
+      background: var(--gradient-2);
+      color: white;
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    }
+
+    footer p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-top: 0.5rem;
+    }
+
+    .section-icon {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: var(--gradient-2);
+      border-radius: 12px;
+      margin-right: 1rem;
+      vertical-align: middle;
+      position: relative;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(124, 58, 237, 0.08);
+      border: 1px solid rgba(124, 58, 237, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.15);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--gray);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .extracurricular-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .extracurricular-item {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.1), 0 1px 3px rgba(0,0,0,0.05);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(124, 58, 237, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .extracurricular-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-2);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .extracurricular-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(124, 58, 237, 0.2), 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .extracurricular-item:hover::before {
+      transform: scaleX(1);
+    }
+
+    .extracurricular-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .extracurricular-role {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 1.25rem;
+      display: block;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid rgba(124, 58, 237, 0.1);
+    }
+
+    .extracurricular-description {
+      color: var(--dark-secondary);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-top: 0.75rem;
+    }
+
+    .extracurricular-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .extracurricular-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--dark-secondary);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .extracurricular-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 3rem 1.5rem;
+      }
+
+      .hero {
+        text-align: center;
+        justify-content: center;
+        gap: 2rem;
+      }
+
+      .hero-img {
+        width: 220px;
+        height: 220px;
+      }
+
+      .container {
+        padding: 1.5rem;
+      }
+
+      section {
+        margin-top: 3rem;
+      }
+
+      .card {
+        padding: 1.5rem;
+      }
+
+      h2 {
+        font-size: 1.75rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .extracurricular-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-img {
+        width: 180px;
+        height: 180px;
+      }
+
+      .card {
+        padding: 1.25rem;
+        border-radius: 16px;
+      }
+    }
+
+    /* Smooth scroll indicator */
+    .scroll-indicator {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(124, 58, 237, 0.1);
+      z-index: 1000;
+    }
+
+    .scroll-progress {
+      height: 100%;
+      background: var(--gradient-2);
+      width: 0%;
+      transition: width 0.1s ease;
+    }
+  </style>
+</head>
+
+<body>
+<div class="scroll-indicator">
+  <div class="scroll-progress" id="scrollProgress"></div>
+</div>
+
+<header>
+  <div class="container hero">
+    <div class="hero-text">
+      <h1>Hello, I'm Amen</h1>
+      <p>Grade 11 Natural Science Student | Leader | Technology & Community Enthusiast</p>
+      <div class="hero-tags">
+        <span class="tag">Natural Science</span>
+        <span class="tag">Leadership</span>
+        <span class="tag">Technology</span>
+        <span class="tag">Community Service</span>
+      </div>
+    </div>
+    <div class="hero-img" title="Amen - Student Portfolio"></div>
+  </div>
+</header>
+
+<div class="container">
+
+  <section>
+    <h2>About Me</h2>
+    <div class="card">
+      <p>
+        I'm a Grade 11 student in the Natural Science stream at the School of Indiana.
+        As the eldest of four siblings, I've developed strong leadership, responsibility,
+        and organizational skills. I'm passionate about technology, science, and community
+        service. When I'm not studying or working on projects, I enjoy action and science-fiction 
+        movies. I've also completed eight years of Sunday school, which has helped shape my 
+        values and discipline.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Academic Background</h2>
+    <div class="card">
+      <ul>
+        <li><strong>School:</strong> School of Indiana</li>
+        <li><strong>Grade:</strong> 11</li>
+        <li><strong>Stream:</strong> Natural Science</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Extracurricular Activities</h2>
+    <div class="extracurricular-grid">
+      <div class="extracurricular-item">
+        <h3 class="extracurricular-title">ICT Club</h3>
+        <span class="extracurricular-role">Intern Supervisor</span>
+        <ul class="extracurricular-list">
+          <li>Active member with hands-on experience in innovative technology projects</li>
+          <li>Currently serving as <strong>Intern Supervisor</strong>, supporting junior members and supervising technical projects</li>
+          <li>Developed a <strong>Smart Tap Water System</strong> focused on water conservation</li>
+          <li>Contributing to the technical growth and advancement of the club</li>
+        </ul>
+      </div>
+
+      <div class="extracurricular-item">
+        <h3 class="extracurricular-title">Charity & Community Service</h3>
+        <span class="extracurricular-role">Club Representative (4 Years) | Grade 11 Batch Representative</span>
+        <ul class="extracurricular-list">
+          <li>Served as Charity Club Representative for <strong>4 years</strong>, currently representing the Grade 11 batch</li>
+          <li>Led initiatives that transformed <strong>4 families' homes</strong> from traditional mud houses into modern homes with complete furniture</li>
+          <li>Organized food distribution for <strong>30–35 individuals</strong> during holidays</li>
+          <li>Coordinated annual clothing donations for street children</li>
+          <li>Spearheaded fundraising campaigns to support medical treatments including cancer care and surgeries</li>
+        </ul>
+      </div>
+
+      <div class="extracurricular-item">
+        <h3 class="extracurricular-title">Student Council</h3>
+        <span class="extracurricular-role">President (Current) | Former Event Manager & Advisor</span>
+        <ul class="extracurricular-list">
+          <li><strong>Event Manager:</strong> Organized and executed four major school events</li>
+          <li><strong>Advisor to the President:</strong> Provided strategic support in planning, speech writing, and event strategies</li>
+          <li><strong>President (Current):</strong> Leading initiatives to enhance communication between parents, teachers, and students through regular meetings</li>
+        </ul>
+      </div>
+
+      <div class="extracurricular-item">
+        <h3 class="extracurricular-title">Science Club</h3>
+        <span class="extracurricular-role">Active Member & Project Contributor</span>
+        <ul class="extracurricular-list">
+          <li>Contributed to furniture creation using hot iron machines and PPC tubes</li>
+          <li>Participated in biogas production experiments</li>
+          <li>Collaborated on developing a chemical refining system to help industries reduce harmful gas emissions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem;">Amen Portfolio</p>
+  <p>© 2025 | All Rights Reserved</p>
+</footer>
+
+<script>
+  // Scroll progress indicator
+  window.addEventListener('scroll', () => {
+    const scrollProgress = document.getElementById('scrollProgress');
+    const scrollTop = window.pageYOffset;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = (scrollTop / docHeight) * 100;
+    scrollProgress.style.width = scrollPercent + '%';
+  });
+
+  // Smooth fade-in on scroll
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  // Observe all cards and extracurricular items
+  document.querySelectorAll('.card, .extracurricular-item').forEach(item => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateY(20px)';
+    item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(item);
+  });
+
+  console.log("Portfolio Loaded Successfully");
+</script>
+
+</body>
+</html>
